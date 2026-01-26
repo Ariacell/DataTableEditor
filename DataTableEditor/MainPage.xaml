@@ -1,0 +1,36 @@
+﻿<Page x:Class="DataTableEditor.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="using:DataTableEditor"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      xmlns:um="using:Uno.Material"
+      xmlns:tv="using:WinUI.TableView"
+      Background="{ThemeResource BackgroundBrush}">
+
+   
+
+  <ScrollViewer IsTabStop="True">
+    <Grid utu:SafeArea.Insets="VisibleBounds">
+      <NavigationView
+        x:Name="NavView"
+        PaneDisplayMode="Left"
+        IsBackButtonVisible="Collapsed"
+        SelectionChanged="OnNavigationSelectionChanged">
+
+        <NavigationView.MenuItems>
+            <!-- Items will be added in code -->
+        </NavigationView.MenuItems>
+
+        <Frame x:Name="ContentFrame" />
+    </NavigationView>
+
+      <StackPanel
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center">
+        <TextBlock AutomationProperties.AutomationId="HelloTextBlock"
+          Text="Hello Uno Platform!"
+          HorizontalAlignment="Center" />
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</Page>

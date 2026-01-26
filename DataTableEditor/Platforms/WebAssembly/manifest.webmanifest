@@ -1,0 +1,10 @@
+{
+  "background_color": "#ffffff",
+  "description": "DataTableEditor",
+  "display": "standalone",
+  "name": "DataTableEditor",
+  "short_name": "DataTableEditor",
+  "start_url": "/index.html",
+  "theme_color": "#ffffff",
+  "scope": "/"
+}
