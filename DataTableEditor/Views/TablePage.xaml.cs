@@ -57,6 +57,10 @@ protected override void OnNavigatedTo(NavigationEventArgs e)
             column.DataType == typeof(float))
             return NumberTemplate(column);
 
+        if (column.DataType == typeof(IEnumerable<object>))
+        {
+            return TextTemplate(column);
+        }
         return TextTemplate(column);
     }
 

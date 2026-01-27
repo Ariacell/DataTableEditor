@@ -1,3 +1,4 @@
+using DataTableEditor.Services;
 using Uno.Resizetizer;
 
 namespace DataTableEditor;
@@ -68,11 +69,14 @@ public partial class App : Application
                 services.AddTransient<DelegatingHandler, DebugHttpHandler>();
 #endif
 
+
 })
                 .ConfigureServices((context, services) =>
                 {
                     // TODO: Register your services
                     //services.AddSingleton<IMyService, MyService>();
+                    // Why does this service not inject properly :L
+                    services.AddSingleton<ITableIoService, TableCsvIoService>();
                 })
             );
         MainWindow = builder.Window;

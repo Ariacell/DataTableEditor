@@ -1,0 +1,6 @@
+id,display_name,type,value_type
+base_attack_speed,Base Attack Speed But Cool,Stat,int
+melee_area_of_effect_increased_by_percent,% Increased Melee Area,Stat,int
+base_flat_damage,Base Flat Damage,Stat,int
+movement_velocity_increased_by_percent,% Increased Movement Speed,Stat,int
+throwable_area_of_effect_increased_by_percent,% Increased Throwable Area of Effect,Stat,int
