@@ -1,2 +1,2 @@
-"id","type","stats","base_values"
-"gloves_of_speed","StatContainer","base_attack_speed",20
+id,type,stats,base_values
+gloves_of_speed,StatContainer,base_attack_speed,20

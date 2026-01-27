@@ -21,7 +21,19 @@
             <!-- Items will be added in code -->
         </NavigationView.MenuItems>
 
-        <Frame x:Name="ContentFrame" />
+        <!-- <Frame x:Name="ContentFrame" /> -->
+    <TabView
+      TabItemsSource="{Binding TableTabs}">
+      <TabView.TabItemTemplate>
+          <DataTemplate>
+              <TabViewItem Header="{Binding Definition.Name}">
+                <TabViewItem.Content>
+                  <local:Views.TablePage/>
+                </TabViewItem.Content>
+              </TabViewItem>
+          </DataTemplate>
+      </TabView.TabItemTemplate>
+    </TabView>
     </NavigationView>
 
       <StackPanel

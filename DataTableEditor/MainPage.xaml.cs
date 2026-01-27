@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using DataTableEditor.Services;
 using DataTableEditor.Views;
 
@@ -9,10 +10,15 @@ public sealed partial class MainPage : Page
 {
     private ITableIoService _tableService;
 
+    private ObservableCollection<object> tableTabs;
+    public ObservableCollection<object> TableTabs { get { return tableTabs; } }
+
     private readonly List<TableViewModel> _tables = [];
     public MainPage()
     {
         this.InitializeComponent();
+        tableTabs = [];
+        this.DataContext = this; 
     
         _tableService = new TableCsvIoService();
 
@@ -45,7 +51,8 @@ public sealed partial class MainPage : Page
         if (args.SelectedItem is NavigationViewItem item &&
             item.Tag is TableViewModel vm)
         {
-            ContentFrame.Navigate(typeof(TablePage), vm);
+            // ContentFrame.Navigate(typeof(TablePage), vm);
+            tableTabs.Add(vm);
         }
     }
 }

@@ -14,6 +14,7 @@ public sealed partial class TablePage : Page
     public TablePage()
     {
         InitializeComponent();
+        DataContext = this;
     }
 
 protected override void OnNavigatedTo(NavigationEventArgs e)
