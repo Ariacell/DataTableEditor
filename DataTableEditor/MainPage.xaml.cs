@@ -10,8 +10,11 @@ public sealed partial class MainPage : Page
 {
     private ITableIoService _tableService;
 
-    private ObservableCollection<object> tableTabs;
-    public ObservableCollection<object> TableTabs { get { return tableTabs; } }
+    private ObservableCollection<TableViewModel> tableTabs;
+    public ObservableCollection<TableViewModel> TableTabs { get { return tableTabs; } }
+
+
+    public TableViewModel SelectedTab;
 
     private readonly List<TableViewModel> _tables = [];
     public MainPage()
@@ -24,6 +27,22 @@ public sealed partial class MainPage : Page
 
         LoadAsync();
 
+    }
+
+    private void OnTabCloseRequested(TabView sender, TabViewTabCloseRequestedEventArgs args)
+    {
+    if (args.Item is TableViewModel vm)
+    {
+        var index = TableTabs.IndexOf(vm);
+
+        TableTabs.Remove(vm);
+
+        if (TableTabs.Count > 0)
+        {
+            SelectedTab =
+                TableTabs[Math.Max(0, index - 1)];
+        }
+    }
     }
 
     private async void LoadAsync()

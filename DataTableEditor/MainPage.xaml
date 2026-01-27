@@ -22,17 +22,20 @@
         </NavigationView.MenuItems>
 
         <!-- <Frame x:Name="ContentFrame" /> -->
-    <TabView
-      TabItemsSource="{Binding TableTabs}">
-      <TabView.TabItemTemplate>
-          <DataTemplate>
-              <TabViewItem Header="{Binding Definition.Name}">
-                <TabViewItem.Content>
-                  <local:Views.TablePage/>
-                </TabViewItem.Content>
-              </TabViewItem>
-          </DataTemplate>
-      </TabView.TabItemTemplate>
+    <TabView 
+      TabItemsSource="{Binding TableTabs}"
+      SelectedItem="{Binding SelectedTab, Mode=TwoWay}"
+      TabCloseRequested="OnTabCloseRequested"
+      >
+        <TabView.TabItemTemplate>
+            <DataTemplate>
+                <TabViewItem Header="{Binding Definition.Name}" IsClosable="True" >
+                    <TabViewItem.Content>
+                        <local:Views.TablePage DataContext="{Binding}" />
+                    </TabViewItem.Content>
+                </TabViewItem>
+            </DataTemplate>
+        </TabView.TabItemTemplate>
     </TabView>
     </NavigationView>
 

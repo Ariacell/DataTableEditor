@@ -14,17 +14,14 @@ public sealed partial class TablePage : Page
     public TablePage()
     {
         InitializeComponent();
-        DataContext = this;
+        DataContextChanged += OnDataContextChanged;
     }
 
-protected override void OnNavigatedTo(NavigationEventArgs e)
+    private void OnDataContextChanged(FrameworkElement sender, DataContextChangedEventArgs args)
     {
-        base.OnNavigatedTo(e);
-
-        if (e.Parameter is TableViewModel vm)
+        if (args.NewValue is TableViewModel vm)
         {
             ViewModel = vm;
-            DataContext = vm;
             BuildColumns();
         }
     }
